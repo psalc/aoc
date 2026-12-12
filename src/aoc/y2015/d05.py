@@ -1,4 +1,3 @@
-from aoc import read_input
 import re
 
 def has_three_vowels(string: str) -> bool:
@@ -79,11 +78,10 @@ def is_nice_string(string: str, part: int = 1) -> bool:
 
     raise Exception(part, "Part must be either 1 or 2.")
 
-def main():
-    txt = read_input(5).strip()
-    strings = txt.splitlines()
-    print(f"There are {sum([is_nice_string(string, 1) for string in strings])} nice strings in part 1.")
-    print(f"There are {sum([is_nice_string(string, 2) for string in strings])} nice strings in part 2.")
+def part_one(text: str) -> int:
+    strings = text.strip().splitlines()
+    return sum([is_nice_string(string, 1) for string in strings])
 
-if __name__ == "__main__":
-    main()
+def part_two(text: str) -> int:
+    strings = text.strip().splitlines()
+    return sum([is_nice_string(string, 2) for string in strings])

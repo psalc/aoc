@@ -1,5 +1,3 @@
-from aoc import read_input
-
 def surface_area(l, w, h) -> int:
     return 2*l*w + 2*w*h + 2*h*l
 
@@ -18,12 +16,11 @@ def bow_length(l, w, h) -> int:
 def required_ribbon(l, w, h) -> int:
     return smallest_perimeter(l, w, h) + bow_length(l, w, h)
 
-def main():
-    input = read_input(2)
-    lines = input.splitlines()
-    dimensions = [tuple(map(int, line.split('x'))) for line in lines]
-    print(f"Total square feet of wrapping paper required: {sum([required_paper(*d) for d in dimensions])}")
-    print(f"Total feet of ribbon: {sum([required_ribbon(*d) for d in dimensions])}")
-    
-if __name__ == "__main__":
-    main()
+def parse(text: str) -> list[tuple[int, ...]]:
+    return [tuple(map(int, line.split('x'))) for line in text.splitlines()]
+
+def part_one(text: str) -> int:
+    return sum([required_paper(*d) for d in parse(text)])
+
+def part_two(text: str) -> int:
+    return sum([required_ribbon(*d) for d in parse(text)])

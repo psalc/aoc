@@ -1,4 +1,3 @@
-from aoc import read_input
 from collections import Counter 
 
 def landing_floor(text: str) -> int:
@@ -26,12 +25,8 @@ def first_basement_entry(text: str) -> int:
 
     return position
 
+def part_one(text: str) -> int:
+    return landing_floor(text)
 
-def main():
-    input = read_input(1)
-    print(f"Santa ends up on: {landing_floor(input)}")
-    print(f"Santa first enters the basement at position {first_basement_entry(input)}")
-
-
-if __name__ == "__main__":
-    main()
+def part_two(text: str) -> int:
+    return first_basement_entry(text)

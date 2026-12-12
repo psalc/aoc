@@ -1,10 +1,8 @@
-from aoc import read_input
-from logic_gate import parse_instruction
+from aoc.y2015.d07_logic_gate import parse_instruction
 import networkx as nx
 
-def main():
-    input = read_input(7)
-    lines = input.splitlines()
+def part_one(text: str):
+    lines = text.splitlines()
     G = nx.DiGraph()
 
     for line in lines:
@@ -16,7 +14,4 @@ def main():
         G.add_nodes_from([*wire_inputs, wire_destination])
         G.add_edges_from([(input, wire_destination) for input in wire_inputs], func=edge_func)
 
-    print(G)
-
-if __name__ == "__main__":
-    main()
+    return G

@@ -1,5 +1,4 @@
-from aoc import read_input
-from light_grid import LightGrid
+from aoc.y2015.d06_light_grid import LightGrid
 
 INSTRUCTION_TEMPLATE = r"(turn on|toggle|turn off) (\d{1,3},\d{1,3}) through (\d{1,3},\d{1,3})"
 
@@ -33,16 +32,18 @@ def execute_instruction(line, grid, part=1):
             if part == 1:
                 FUNC_MAP[func](i, j)
             elif part == 2:
-                grid.change_brightness(i, j, BRIGHTNESS_MAP[func])    
+                grid.change_brightness(i, j, BRIGHTNESS_MAP[func])
 
-def main(part = 2):
-    input = read_input(6)
-    lines = input.splitlines()
+def count_lights(text: str, part: int) -> int:
+    lines = text.splitlines()
     grid = LightGrid()
     for line in lines:
         execute_instruction(line, grid, part)
 
-    print(f"The number of lit lights is {grid.lights_lit}.")
+    return grid.lights_lit
 
-if __name__ == "__main__":
-    main()
+def part_one(text: str) -> int:
+    return count_lights(text, 1)
+
+def part_two(text: str) -> int:
+    return count_lights(text, 2)
